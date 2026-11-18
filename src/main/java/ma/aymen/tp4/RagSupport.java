@@ -1,6 +1,7 @@
 package ma.aymen.tp4;
 
 import dev.langchain4j.data.document.Document;
+import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.google.genai.GoogleGenAiEmbeddingModel;
@@ -35,27 +36,27 @@ public final class RagSupport {
         logger.addHandler(handler);
         loggerConfigured=true;
     }
-    public static InMemoryEmbeddingStore<String> ingest(String path, EmbeddingModel model) {
+    public static InMemoryEmbeddingStore<TextSegment> ingest(String path, EmbeddingModel model) {
         Document doc=FileSystemDocumentLoader.loadDocument(path);
-        var store=new InMemoryEmbeddingStore<String>();
+        var store=new InMemoryEmbeddingStore<TextSegment>();
         EmbeddingStoreIngestor.builder().embeddingModel(model).embeddingStore(store)
                 .documentSplitter(dev.langchain4j.data.document.splitter.DocumentSplitters.recursive(300,30))
                 .build().ingest(doc);
         return store;
     }
-    public static InMemoryEmbeddingStore<String> ingestResource(String name,EmbeddingModel model) {
+    public static InMemoryEmbeddingStore<TextSegment> ingestResource(String name,EmbeddingModel model) {
         try {
             var url=Thread.currentThread().getContextClassLoader().getResource(name);
             if(url==null)throw new IllegalArgumentException("Document introuvable dans les ressources: "+name);
             Document doc=FileSystemDocumentLoader.loadDocument(Path.of(url.toURI()).toString());
-            var store=new InMemoryEmbeddingStore<String>();
+            var store=new InMemoryEmbeddingStore<TextSegment>();
             EmbeddingStoreIngestor.builder().embeddingModel(model).embeddingStore(store)
                     .documentSplitter(dev.langchain4j.data.document.splitter.DocumentSplitters.recursive(300,30))
                     .build().ingest(doc);
             return store;
         } catch(URISyntaxException e) { throw new IllegalStateException("Chemin de ressource invalide: "+name,e); }
     }
-    public static ContentRetriever retriever(InMemoryEmbeddingStore<String> store,EmbeddingModel model) {
+    public static ContentRetriever retriever(InMemoryEmbeddingStore<TextSegment> store,EmbeddingModel model) {
         return EmbeddingStoreContentRetriever.from(store,model);
     }
 
