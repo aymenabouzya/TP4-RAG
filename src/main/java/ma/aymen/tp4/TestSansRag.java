@@ -7,6 +7,7 @@ import dev.langchain4j.rag.query.router.QueryRouter;
 import dev.langchain4j.model.input.PromptTemplate;
 import java.util.Map;
 import dev.langchain4j.service.AiServices;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import java.util.List;
 public class TestSansRag {
     public static void main(String[] args) {
@@ -20,7 +21,7 @@ public class TestSansRag {
             return decision.trim().toLowerCase().startsWith("n")?List.of():List.of(pdf);
         };
         var augmentor=DefaultRetrievalAugmentor.builder().queryRouter(router).build();
-        var assistant=AiServices.builder(Assistant.class).chatModel(model).retrievalAugmentor(augmentor).build();
+        var assistant=AiServices.builder(Assistant.class).chatModel(model).chatMemoryProvider(id->MessageWindowChatMemory.withMaxMessages(10)).retrievalAugmentor(augmentor).build();
         System.out.println(assistant.chat("s","Bonjour"));
         System.out.println(assistant.chat("s","A quoi sert le RAG ?"));
     }

@@ -12,7 +12,7 @@ public class TestTransformationQuestion {
         var retriever=RagSupport.retriever(store,em);
         var transformer=CompressingQueryTransformer.builder().chatModel(model).build();
         var augmentor=DefaultRetrievalAugmentor.builder().queryTransformer(transformer).queryRouter(new DefaultQueryRouter(retriever)).build();
-        var assistant=AiServices.builder(Assistant.class).chatModel(model).chatMemory(MessageWindowChatMemory.withMaxMessages(10)).retrievalAugmentor(augmentor).build();
+        var assistant=AiServices.builder(Assistant.class).chatModel(model).chatMemoryProvider(id->MessageWindowChatMemory.withMaxMessages(10)).retrievalAugmentor(augmentor).build();
         System.out.println(assistant.chat("s","Qu'est-ce que le fine-tuning ?"));
         System.out.println(assistant.chat("s","Dans le support fourni, a quoi est-ce compare ?"));
     }

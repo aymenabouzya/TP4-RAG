@@ -6,6 +6,7 @@ import dev.langchain4j.rag.content.retriever.WebSearchContentRetriever;
 import dev.langchain4j.rag.query.Query;
 import dev.langchain4j.rag.query.router.QueryRouter;
 import dev.langchain4j.service.AiServices;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.web.search.tavily.TavilyWebSearchEngine;
 import dev.langchain4j.model.input.PromptTemplate;
 import java.util.List;
@@ -30,7 +31,7 @@ public class TestRagWeb {
             return decision.startsWith("o")?List.of(pdf,web):List.of(web);
         };
         var augmentor=DefaultRetrievalAugmentor.builder().queryRouter(router).build();
-        var assistant=AiServices.builder(Assistant.class).chatModel(model).retrievalAugmentor(augmentor).build();
+        var assistant=AiServices.builder(Assistant.class).chatModel(model).chatMemoryProvider(id->MessageWindowChatMemory.withMaxMessages(10)).retrievalAugmentor(augmentor).build();
         System.out.println(assistant.chat("s","Quelles sont les actualités récentes au Maroc ?"));
     }
 }

@@ -8,7 +8,7 @@ public class RagNaif {
         var model=GoogleGenAiChatModel.builder().apiKey(System.getenv("GEMINI_KEY")).modelName("gemini-2.5-flash").build();
         var embeddingModel=RagSupport.embeddings();
         var store=RagSupport.ingest("src/main/resources/documents/rag-course.pdf",embeddingModel);
-        var assistant=AiServices.builder(Assistant.class).chatModel(model).chatMemory(MessageWindowChatMemory.withMaxMessages(10))
+        var assistant=AiServices.builder(Assistant.class).chatModel(model).chatMemoryProvider(id->MessageWindowChatMemory.withMaxMessages(10))
                 .contentRetriever(EmbeddingStoreContentRetriever.from(store,embeddingModel)).build();
         System.out.println(assistant.chat("session","Quelle est la signification de RAG ?"));
     }
