@@ -1,0 +1,57 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 1153 >>
+stream
+BT
+/F1 11 Tf
+50 790 Td
+(RAG AND VECTOR SEARCH - STUDY NOTES) Tj
+0 -18 Td
+(Retrieval-Augmented Generation combines a language model with an external collection of documents.) Tj
+0 -18 Td
+(In phase one, documents are parsed, split into overlapping text segments, embedded, and stored.) Tj
+0 -18 Td
+(An embedding is a numeric vector representing semantic information in a text.) Tj
+0 -18 Td
+(In phase two, the user question is embedded and compared with stored vectors using cosine similarity.) Tj
+0 -18 Td
+(The most relevant segments are added to the prompt so the model can answer from supplied material.) Tj
+0 -18 Td
+(This helps with private, recent, or domain-specific facts that were not in model training.) Tj
+0 -18 Td
+(A query transformer can make a follow-up question self-contained using conversation context.) Tj
+0 -18 Td
+(A query router chooses one or more appropriate content sources before retrieval.) Tj
+0 -18 Td
+(Good document preparation, chunk sizes, relevance thresholds, and evaluation improve answer quality.) Tj
+0 -18 Td
+(The model should distinguish retrieved evidence from its general knowledge and state uncertainty.) Tj
+0 -18 Td
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1543
+%%EOF
