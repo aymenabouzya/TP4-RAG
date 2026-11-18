@@ -4,6 +4,9 @@ import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.document.loader.FileSystemDocumentLoader;
 import dev.langchain4j.model.embedding.EmbeddingModel;
 import dev.langchain4j.model.google.genai.GoogleGenAiEmbeddingModel;
+import dev.langchain4j.memory.ChatMemory;
+import dev.langchain4j.memory.ChatMemoryProvider;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.rag.content.retriever.EmbeddingStoreContentRetriever;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
@@ -13,6 +16,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.nio.file.Path;
 import java.net.URISyntaxException;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class RagSupport {
     private RagSupport() {}
@@ -53,5 +57,11 @@ public final class RagSupport {
     }
     public static ContentRetriever retriever(InMemoryEmbeddingStore<String> store,EmbeddingModel model) {
         return EmbeddingStoreContentRetriever.from(store,model);
+    }
+
+    /** Retains one bounded chat history per user/session identifier. */
+    public static ChatMemoryProvider memoryProvider(int maxMessages) {
+        var memories = new ConcurrentHashMap<String, ChatMemory>();
+        return id -> memories.computeIfAbsent(id, ignored -> MessageWindowChatMemory.withMaxMessages(maxMessages));
     }
 }

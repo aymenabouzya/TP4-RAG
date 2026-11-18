@@ -23,7 +23,7 @@ public class RagService {
         ContentRetriever tourism=RagSupport.retriever(RagSupport.ingestResource("documents/tourism-guide.pdf",embeddings),embeddings);
         var router=new LanguageModelQueryRouter(model,Map.of(rag,"Cours sur l'IA, le RAG et les embeddings.",tourism,"Guide de tourisme et destinations du Maroc."));
         var augmentor=DefaultRetrievalAugmentor.builder().queryTransformer(CompressingQueryTransformer.builder().chatModel(model).build()).queryRouter(router).build();
-        assistant=AiServices.builder(ChatAssistant.class).chatModel(model).chatMemoryProvider(id->dev.langchain4j.memory.chat.MessageWindowChatMemory.withMaxMessages(12)).retrievalAugmentor(augmentor).build();
+        assistant=AiServices.builder(ChatAssistant.class).chatModel(model).chatMemoryProvider(ma.aymen.tp4.RagSupport.memoryProvider(12)).retrievalAugmentor(augmentor).build();
     }
     public String chat(String id,String prompt){return assistant.chat(id,prompt);}
 }
